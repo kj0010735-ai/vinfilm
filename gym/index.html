@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘 운동</title>
+<style>
+body{margin:0;background:#101216;color:#eef;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:420px;padding:24px;text-align:center}
+h1{font-size:32px;margin:20px 0 8px}p{color:#aab;font-size:18px;min-height:48px}
+.bar{height:8px;background:#262b34;border-radius:4px}.bar i{display:block;height:100%;background:#7aa7ff;border-radius:4px}
+.sets button{width:64px;height:64px;border-radius:50%;margin:6px;font-size:20px;border:2px solid #7aa7ff;background:none;color:#eef}
+.sets .on{background:#7aa7ff;color:#000}
+.btn{width:100%;padding:18px;font-size:19px;border:0;border-radius:14px;margin-top:10px;background:#7aa7ff;color:#000}
+.sub{background:#262b34;color:#eef}#t{font-size:44px;margin:12px;height:54px}
+</style><main><div class="bar"><i id="b"></i></div><div id="v"></div></main>
+<script>
+const S=[['러닝','13분',0],['숄더프레스','10~12회 · 20kg 전후',2],['체스트프레스','10~12회 · 가벼운 무게부터',2],['랫풀다운','10~12회 · 가슴 쪽으로 당기기',2],['시티드 로우','10~12회 · 어깨 내리고 당기기',2],['마무리 걷기','15분 · 대화 가능한 속도',0]];
+const K='gym-'+new Date().toLocaleDateString('sv');
+let s=JSON.parse(localStorage.getItem(K)||'null')||{i:2,d:{0:1,1:2}},end=0;
+const go=()=>{localStorage.setItem(K,JSON.stringify(s));draw()};
+function draw(){
+ b.style.width=Math.min(s.i,S.length)/S.length*100+'%';
+ if(s.i>=S.length){v.innerHTML='<h1>오늘 운동 완료 🎉</h1><p>첫날 수고하셨습니다.</p><button class="btn sub" onclick="s.i--;go()">이전</button>';return}
+ const [n,m,c]=S[s.i],done=s.d[s.i]||0;
+ let h=`<p>${s.i+1} / ${S.length}</p><h1>${n}</h1><p>${m}</p><div class="sets">`;
+ for(let k=1;k<=c;k++)h+=`<button class="${k<=done?'on':''}" onclick="tap(${k})">${k}</button>`;
+ h+=`</div><div id="t"></div><button class="btn" onclick="s.i++;end=0;go()">다음 단계</button>`;
+ if(s.i)h+=`<button class="btn sub" onclick="s.i--;end=0;go()">이전</button>`;
+ v.innerHTML=h;tick()
+}
+function tap(k){const on=(s.d[s.i]||0)<k;s.d[s.i]=on?k:k-1;end=on?Date.now()+75000:0;go()}
+function tick(){const e=document.getElementById('t');if(!e)return;const r=Math.ceil((end-Date.now())/1000);e.textContent=!end?'':r>0?'휴식 '+r+'초':'시작!'}
+setInterval(tick,300);draw();
+</script></html>
