@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="운동">
-<meta name="theme-color" content="#101216">
+<meta name="theme-color" content="#16180f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <title>운동</title>
@@ -51,11 +51,46 @@ nav button{flex:1;max-width:110px;padding:9px 0;font-size:11px;color:var(--dim)}
 #sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
 #sheet>div{background:var(--bg);width:100%;max-width:480px;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
 label{display:block;font-size:13px;color:var(--dim);margin:12px 0 5px}
+
+/* 필드 장비 톤: 국방색 패널 + 초록 LCD */
+@font-face{font-family:D7;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2")}
+:root,:root[data-theme]{--bg:#16180f;--surface:#25281e;--row:#15170f;--border:#46503a;--text:#e4e6cf;--dim:#9ea184;--accent:#8dff6a;--on:#eaffdf;--ok:#8dff6a;--warn:#ff7a6c;--mono:"Share Tech Mono",ui-monospace,'Apple SD Gothic Neo',monospace}
+html{background:#16180f}body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),linear-gradient(160deg,#262920,#1a1c14 50%,#121309) fixed;font-family:var(--mono)}
+h2{color:var(--accent);font-size:14px;letter-spacing:2px}
+.card,.stats div{background:linear-gradient(180deg,#2c3024,#202319);border:1px solid #4a523c;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 2px #0b0c09,0 5px 10px rgba(0,0,0,.35)}
+.card.rec{border:1.5px solid #6fbf52}
+.stats b,.week i{color:var(--accent)}.stats b{font-size:22px;text-shadow:0 0 8px rgba(120,255,90,.45)}
+.week i{background:#0e100b;color:#0b1406!important}
+.btn,.btn.sub{min-height:56px;border-radius:10px;font-weight:800;letter-spacing:1px}
+.btn{color:#eaffdf;text-shadow:0 1px 1px rgba(0,0,0,.55);background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(180deg,#5d9a45,#3f7a2d 52%,#2c5c1f);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 2px #0b0c09,0 0 0 3px #3a4a2c,0 6px 12px rgba(0,0,0,.45)}
+.btn.sub{color:#c9c19a;font-weight:700;background:linear-gradient(180deg,#3d4424,#2f3519 50%,#22270f)}
+.btn.danger{background:none;box-shadow:none;color:var(--warn);min-height:44px}
+.btn:active,.mini:active,.check:active,.next:active{transform:translateY(2px)}
+.mini,.chips button,.cal button,input,select{border:1px solid #454d37;border-radius:8px}
+.mini,.chips button{background:linear-gradient(180deg,#343a24,#232715);color:#d5d3ae}
+input,select,.thumb{background:#0d1208;color:#8dff6a}
+.chips button.on{background:var(--accent);color:#061404}
+.cal button{background:#1d2017}.cal .tag,.tag{border-radius:3px}
+nav{background:linear-gradient(180deg,#2a2e22,#191b13);border-top:2px solid #0b0c09;box-shadow:0 -1px 0 #3c4033}
+.art{height:104px;max-height:104px;background:#0d1208;border:3px solid #0b0c09;box-shadow:0 0 0 1px #3c4033;--text:#a9e890;--accent:#eaffdf}
+.thumb{--text:#a9e890;--accent:#eaffdf}
+.set b{color:var(--accent)}.check{background:linear-gradient(180deg,#343a24,#232715);border:1px solid #454d37}.set.done .check{background:var(--accent);color:#061404;box-shadow:0 0 10px rgba(110,255,80,.4)}
+.lcd{background:linear-gradient(170deg,#07090a,#101311);border-radius:12px;box-shadow:inset 0 2px 10px rgba(0,0,0,.8),0 0 0 3px #0e100b,0 0 0 4px #4a523c;color:#8dff6a}
+.seg{font-family:D7,var(--mono);color:#8dff6a;text-shadow:0 0 4px rgba(120,255,90,.75),0 0 14px rgba(80,255,60,.35);font-variant-numeric:tabular-nums}
+.timer{margin:12px 3px;padding:12px 14px;text-align:center}
+.timer .lbl{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#5fd34a}
+.timer .seg{font-size:74px;line-height:1.15;display:block;padding:6px 0}
+.timer .ctl{display:flex;gap:6px}.timer .ctl button{flex:1;min-height:46px;font-size:16px}
+.timer.rest{box-shadow:inset 0 2px 10px rgba(0,0,0,.8),0 0 0 3px #0e100b,0 0 0 4px #ffc93a}.timer.rest .seg,.timer.rest .lbl{color:#ffc93a;text-shadow:0 0 10px rgba(255,190,40,.5)}
+.dock{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));padding:10px 16px 12px;background:linear-gradient(180deg,transparent,#14160e 30%);z-index:4}
+.next{display:block;width:100%;max-width:448px;margin:0 auto;min-height:88px;border-radius:12px;font-size:34px;font-weight:900;letter-spacing:6px;color:#eaffdf;font-family:var(--mono);text-shadow:0 1px 1px rgba(0,0,0,.6);background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(180deg,#5d9a45,#3f7a2d 52%,#2c5c1f);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.3),0 0 0 2px #0b0c09,0 0 0 3px #4d6a38,0 8px 16px rgba(0,0,0,.5)}
+.next small{display:block;font-size:13px;letter-spacing:1px;color:#cfeec2}
+main.in-session{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+#sheet>div{background:#1c1f15;border-top:2px solid #4a523c}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<div id="rest"><span class="dim">휴식</span><b id="restT"></b><button class="mini" data-a="restAdd" data-v="-15">−15</button><button class="mini" data-a="restAdd" data-v="15">+15</button><button class="mini" data-a="restStop">건너뛰기</button></div>
 <div id="sheet"><div id="sheetBody"></div></div>
 <nav id="nav"></nav>
 <script>
@@ -163,6 +198,7 @@ const ICON={home:'<path d="M3 11l9-7 9 7M5 10v10h14V10"/>',routine:'<path d="M8 
 function render(){
  document.documentElement.dataset.theme=db.theme;
  $('app').innerHTML=tab==='session'&&db.active?session():({home,routine,cal,stat,set:settings}[tab]||home)();
+ $('app').className=tab==='session'&&db.active?'in-session':'';
  $('nav').innerHTML=[['home','홈'],['routine','루틴'],['cal','캘린더'],['stat','통계'],['set','설정']].map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k||(tab==='session'&&k==='home')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`).join('');
 }
 
@@ -188,12 +224,14 @@ function session(){
  let h=`<div class="row"><button class="mini" data-a="tab" data-v="home">‹ 홈</button><div class="grow"><b>${esc(a.name)}</b> <span class="dim" id="elapsed"></span></div><button class="mini" data-a="finish">운동 끝내기</button></div>
  <div class="chips" style="margin-top:12px">${a.items.map((i,n)=>`<button data-a="pos" data-v="${n}" class="${n===pos?'on':''} ${finished(i)?'full':''}">${esc(ex(i.ex).name)}</button>`).join('')}<button data-a="addToSession">+ 추가</button></div>
  <h1 style="margin-top:8px">${esc(e.name)}</h1>${svg(e.art,'art')}<p class="dim">${esc(e.tip)}</p>
+ <div class="lcd timer" id="timer"><div class="lbl"><span id="tLbl">운동 시간</span><span>TIMER</span></div><b class="seg" id="tNum">00:00</b><div class="ctl"><button class="mini" data-a="restAdd" data-v="-15">−15</button><button class="mini" data-a="restToggle" id="tBtn">휴식 시작</button><button class="mini" data-a="restAdd" data-v="15">+15</button></div></div>
  <p class="dim">${last?`지난번 ${fmt(last.date)}: ${last.sets.map(s=>setText(item.ex,s)).join(', ')}`:'첫 기록입니다'}</p>
  <div class="sethead ${w?'':'set time'}"><span>세트</span>${w?'<span>무게(kg)</span>':''}<span>${w||e.type==='b'?'횟수':UNIT[e.type]}</span><span>완료</span></div>`;
  item.sets.forEach((s,n)=>{h+=`<div class="set ${w?'':'time'} ${s.done?'done':''}"><b>${n+1}</b>${w?`<input inputmode="decimal" value="${s.kg}" data-i="kg" data-n="${n}">`:''}<input inputmode="numeric" value="${s.reps}" data-i="reps" data-n="${n}"><button class="check" data-a="check" data-v="${n}">✓</button></div>`});
  h+=`<div class="row"><button class="btn sub" data-a="addSet">+ 세트</button><button class="btn sub" data-a="delSet">− 세트</button></div>`;
- h+=pos<a.items.length-1?`<button class="btn" data-a="pos" data-v="${pos+1}">다음: ${esc(ex(a.items[pos+1].ex).name)}</button>`:'<button class="btn" data-a="finish">운동 끝내기</button>';
- return h+`<button class="btn danger" data-a="dropEx">이 운동 빼기</button><button class="btn danger" data-a="discard">오늘 운동 취소</button>`;
+ h+=`<button class="btn danger" data-a="dropEx">이 운동 빼기</button><button class="btn danger" data-a="discard">오늘 운동 취소</button>`;
+ const nx=a.items[pos+1];
+ return h+`<div class="dock">${nx?`<button class="next" data-a="pos" data-v="${pos+1}">NEXT ▶<small>${esc(ex(nx.ex).name)}</small></button>`:'<button class="next" data-a="finish">FINISH ■<small>운동 끝내기</small></button>'}</div>`;
 }
 
 function routine(){
@@ -241,7 +279,6 @@ function stat(){
 function settings(){
  return`<h1>설정</h1><div class="card"><label>휴식 시간(초)</label><input inputmode="numeric" value="${db.rest}" data-i="rest">
  <label>휴식 끝 알림음</label><select data-i="sound"><option value="1" ${db.sound?'selected':''}>켬</option><option value="" ${db.sound?'':'selected'}>끔</option></select>
- <label>화면 테마</label><select data-i="theme"><option value="dark" ${db.theme==='dark'?'selected':''}>블랙</option><option value="light" ${db.theme==='light'?'selected':''}>화이트</option></select>
  <label>운동 요일 목표</label><div class="chips">${[...'일월화수목금토'].map((w,i)=>`<button data-a="plan" data-v="${i}" class="${db.plan.includes(i)?'on':''}">${w}</button>`).join('')}</div></div>
  <h2>백업</h2><div class="card"><p class="dim" style="margin-top:0">기록은 이 휴대폰에만 저장됩니다. 가끔 백업해 두세요.</p><button class="btn sub" data-a="export">백업 파일 저장</button><button class="btn sub" data-a="import">백업에서 복원</button><input type="file" id="file" accept=".json,application/json" hidden></div>
  <h2>홈 화면에 추가</h2><div class="card dim">Safari 공유 버튼 → "홈 화면에 추가"를 누르면 앱처럼 열리고, 신호가 약해도 실행됩니다.</div>`;
@@ -274,12 +311,18 @@ async function keepAwake(){try{if(!wake&&navigator.wakeLock){wake=await navigato
 function beep(){if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!db.sound||!audio)return;
  [0,.25,.5].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.15)})}
 const startRest=()=>{restEnd=Date.now()+db.rest*1000;tick()};
+const mmss=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 function tick(){
- const box=$('rest');
- if(restEnd){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){restEnd=0;box.style.display='none';beep()}else{box.style.display='flex';$('restT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}}else box.style.display='none';
- const e=$('elapsed');if(e&&db.active)e.textContent=Math.floor((Date.now()-db.active.start)/60000)+'분';
+ let left=0;
+ if(restEnd){left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){restEnd=0;left=0;beep()}}
+ const el=db.active?Math.floor((Date.now()-db.active.start)/1000):0,e=$('elapsed');
+ if(e)e.textContent=Math.floor(el/60)+'분';
+ const box=$('timer');if(!box)return;
+ box.classList.toggle('rest',!!restEnd);
+ $('tLbl').textContent=restEnd?'휴식 남은 시간':'운동 시간';
+ $('tNum').textContent=mmss(restEnd?left:el);
+ $('tBtn').textContent=restEnd?'건너뛰기':'휴식 시작';
 }
-
 const actions={
  tab(v){tab=v},resume(){tab='session';keepAwake()},
  start(v){if(db.active&&!confirm('진행 중인 운동을 버리고 새로 시작할까요?'))return;const r=db.routines.find(x=>x.id===v);db.active=blank(r,today());db.active.start=Date.now();tab='session';restEnd=0;keepAwake();scrollTo(0,0)},
@@ -314,13 +357,13 @@ const actions={
  delLog(){if(confirm('이 기록을 삭제할까요?')){db.logs=db.logs.filter(x=>x.id!==draft.id);closeSheet()}},
  plan(v){const n=+v;db.plan=db.plan.includes(n)?db.plan.filter(x=>x!==n):[...db.plan,n]},
  body(){const v=parseFloat($('bodyKg').value);if(!(v>20&&v<300)){alert('체중을 숫자로 적어 주세요.');return}db.body=db.body.filter(b=>b.date!==today());db.body.push({date:today(),kg:v})},
- restAdd(v){if(restEnd)restEnd+=v*1000;tick()},restStop(){restEnd=0;tick()},
+ restAdd(v){if(restEnd)restEnd+=v*1000;tick()},restToggle(){if(restEnd){restEnd=0;tick()}else startRest()},
  close(){closeSheet()},
  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`운동기록_${today()}.json`;a.click()},
  import(){$('file').click()}
 };
 const it2=id=>{const d=DEF[ex(id).type];return{ex:id,sets:d[0],reps:d[1],kg:d[2]}};
-const noRender=['logCheck','export','import','restAdd','restStop'];
+const noRender=['logCheck','export','import','restAdd','restToggle'];
 
 document.addEventListener('click',e=>{
  if(e.target===$('sheet')){closeSheet();render();return}
