@@ -225,6 +225,7 @@ function session(){
  <div class="chips" style="margin-top:12px">${a.items.map((i,n)=>`<button data-a="pos" data-v="${n}" class="${n===pos?'on':''} ${finished(i)?'full':''}">${esc(ex(i.ex).name)}</button>`).join('')}<button data-a="addToSession">+ 추가</button></div>
  <h1 style="margin-top:8px">${esc(e.name)}</h1>${svg(e.art,'art')}<p class="dim">${esc(e.tip)}</p>
  <div class="lcd timer" id="timer"><div class="lbl"><span id="tLbl">운동 시간</span><span>TIMER</span></div><b class="seg" id="tNum">00:00</b><div class="ctl"><button class="mini" data-a="restAdd" data-v="-15">−15</button><button class="mini" data-a="restToggle" id="tBtn">휴식 시작</button><button class="mini" data-a="restAdd" data-v="15">+15</button></div></div>
+ ${e.type==='s'?'<button class="btn" id="holdBtn" data-a="hold" style="min-height:76px;font-size:26px"></button>':''}
  <p class="dim">${last?`지난번 ${fmt(last.date)}: ${last.sets.map(s=>setText(item.ex,s)).join(', ')}`:'첫 기록입니다'}</p>
  <div class="sethead ${w?'':'set time'}"><span>세트</span>${w?'<span>무게(kg)</span>':''}<span>${w||e.type==='b'?'횟수':UNIT[e.type]}</span><span>완료</span></div>`;
  item.sets.forEach((s,n)=>{h+=`<div class="set ${w?'':'time'} ${s.done?'done':''}"><b>${n+1}</b>${w?`<input inputmode="decimal" value="${s.kg}" data-i="kg" data-n="${n}">`:''}<input inputmode="numeric" value="${s.reps}" data-i="reps" data-n="${n}"><button class="check" data-a="check" data-v="${n}">✓</button></div>`});
@@ -314,6 +315,8 @@ const startRest=()=>{restEnd=Date.now()+db.rest*1000;tick()};
 const mmss=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 function tick(){
  let left=0;
+ if(hold&&!(db.active&&tab==='session'&&db.active.items[db.active.pos||0]===hold.item))hold=null;
+ if(hold&&Date.now()>=hold.end){const s=hold.item.sets[hold.n];hold=null;if(s){s.done=true;restEnd=Date.now()+db.rest*1000;save();beep();render()}}
  if(restEnd){left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){restEnd=0;left=0;beep()}}
  const el=db.active?Math.floor((Date.now()-db.active.start)/1000):0,e=$('elapsed');
  if(e)e.textContent=Math.floor(el/60)+'분';
@@ -322,8 +325,18 @@ function tick(){
  $('tLbl').textContent=restEnd?'휴식 남은 시간':'운동 시간';
  $('tNum').textContent=mmss(restEnd?left:el);
  $('tBtn').textContent=restEnd?'건너뛰기':'휴식 시작';
+ const h=$('holdBtn');
+ if(h){const n=db.active.items[db.active.pos||0].sets.findIndex(s=>!s.done);
+  h.textContent=hold?'■ 멈춤':n<0?'모든 세트 완료':`▶ ${n+1}세트 START`;
+  if(hold){const wait=Math.ceil((hold.go-Date.now())/1000),ready=wait>0;
+   box.classList.remove('rest');
+   $('tLbl').textContent=ready?'준비':'버티기';
+   $('tNum').textContent=mmss(ready?wait:Math.ceil((hold.end-Date.now())/1000));}}
 }
+let hold=null;
 const actions={
+ hold(){if(hold){hold=null;return}const item=db.active.items[db.active.pos||0],n=item.sets.findIndex(s=>!s.done);if(n<0)return;
+  restEnd=0;const go=Date.now()+3000;hold={item,n,go,end:go+item.sets[n].reps*1000};keepAwake()},
  tab(v){tab=v},resume(){tab='session';keepAwake()},
  start(v){if(db.active&&!confirm('진행 중인 운동을 버리고 새로 시작할까요?'))return;const r=db.routines.find(x=>x.id===v);db.active=blank(r,today());db.active.start=Date.now();tab='session';restEnd=0;keepAwake();scrollTo(0,0)},
  pos(v){db.active.pos=+v;scrollTo(0,0)},

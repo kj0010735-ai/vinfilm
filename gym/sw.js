@@ -1,5 +1,5 @@
 // 신호가 약한 헬스장에서도 열리도록: 먼저 네트워크, 안 되면 저장본
-const C='gym-v3';
+const C='gym-v4';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{
